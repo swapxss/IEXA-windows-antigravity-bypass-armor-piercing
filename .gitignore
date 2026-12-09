@@ -1,0 +1,101 @@
+node_modules/
+# A packed copy of node_modules kept next to the repo. 212 MB is over GitHub's
+# 100 MB per-file limit, so committing it would make every push fail.
+node_modules.rar
+release/
+electron/
+build/
+workspace/
+# Scratch files this workflow writes into the repo root. They belong in %TEMP%,
+# but ignoring them stops a commit-message draft from being pushed by accident.
+.tmp/
+.tmp-*
+attachments/
+.iexa-artifacts/
+.runtime/
+
+# Native desktop-agent build intermediates
+desktop-agent/bin/
+desktop-agent/obj/
+desktop-agent/publish-next/
+
+# Build output
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+
+# Electron / distribution artifacts
+*.zip
+convert-icon.js
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local SSH configuration and host fingerprints must never enter the repository.
+.ssh/
+
+# Debug logs
+debug.log
+*.log
+
+# Environment
+.env
+.env.*
+
+# Temp files
+*.tmp
+*.swp
+*~
+/.tmp/
+
+# Accidental shell artifacts (PowerShell redirect mistakes)
+/$null
+/-p/
+
+# Runtime state. The server defaults its workspace to the process cwd, so a
+# manual run from the repo root writes these into the checkout. They are data,
+# not source: the real home is workspace/ (or IEXA_WORKSPACE).
+/.iexa-memory/
+/.iexa-sessions/
+/.iexa-sessions.json
+/.iexa-skills.json
+/.iexa-mobile-bridge.json
+/.iexa-mobile-bridge.json.bak
+/.iexa-goals.json
+/.iexa-token-usage.json
+/.iexa-settings.json
+/.iexa-appearance.json
+/.iexa-project.json
+/.iexa-jobs.json
+/skills/
+
+# Official pinned Code OSS kernel is reproduced and hash-checked by vendor-codeoss.cjs.
+/resources/codeoss/
+# Pinned Open VSX bundles are reproduced by vendor-codeoss-extensions.cjs.
+/resources/codeoss-bundled-extensions/*/
+
+# Standalone MIT Pyright runtime is restored by vendor-python-language.cjs.
+/resources/language-services/pyright/dist/
+/resources/language-services/pyright/package.json
+
+# Video pipeline: source stills, narration and the rendered film are all
+# regenerable via .video/build.cjs, so they stay out of the repo.
+/.video-shots/
+/.video/build/
+/.video/build2/
+/.video/frames/
+/.video/scrim.png
+/.video/vo/
+/.video/vo2/
+/.video/mg/plan.json
+/.video/fonts/
+/.video/mg-promo/
+/.video/mg/preview/
+/.video/mg/check/
+/.video/mg/verify/
+/IEXA-WIN-*.mp4
