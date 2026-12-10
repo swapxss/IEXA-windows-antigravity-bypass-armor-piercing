@@ -131,7 +131,7 @@ iExA安装包正式版请在Releases页面获取。
 
 ### 方式一：安装包或便携版
 
-从 [Releases](https://github.com/bidalu9-crypto/IEXA-windowns-/releases) 下载任一版本，**不需要预装 Node.js**：
+从 [Releases](https://github.com/swapxss/IEXA-windows-antigravity-bypass-armor-piercing/releases) 下载任一版本，**不需要预装 Node.js**：
 
 | 文件 | 用法 |
 |---|---|
@@ -166,8 +166,8 @@ echo E:\iExA-WIN\workspace> "%APPDATA%\iExA-WIN\workspace-path.txt"
 前置：**Node.js ≥ 22.13**（推荐 24）、Windows 10 / 11。
 
 ```bash
-git clone https://github.com/bidalu9-crypto/IEXA-windowns-.git
-cd IEXA-windowns-
+git clone https://github.com/swapxss/IEXA-windows-antigravity-bypass-armor-piercing.git
+cd IEXA-windows-antigravity-bypass-armor-piercing
 npm ci
 ```
 

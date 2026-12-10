@@ -3,8 +3,9 @@
 param([int]$Delay = 30)
 
 $ErrorActionPreference = 'Continue'
-$AppDir = 'D:\IEXA-windowns--main'
-$Node   = 'C:\Users\Maizi\AppData\Local\iExA\runtime\node\node.exe'
+$AppDir = Split-Path -Parent $PSScriptRoot
+$Node   = Join-Path $env:LOCALAPPDATA 'iExA\runtime\node\node.exe'
+if (-not (Test-Path $Node)) { $Node = 'node.exe' }
 $Tmp    = Join-Path $AppDir 'workspace\.tmp'
 $Log    = Join-Path $Tmp 'cert-chain-verify.log'
 New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
@@ -46,7 +47,7 @@ $probe = Join-Path $Tmp 'chain-check.js'
 $js = @'
 const tls = require('tls'), fs = require('fs');
 const { X509Certificate } = require('crypto');
-const ws = 'D:/IEXA-windowns--main/workspace';
+const ws = '__APP_DIR__/workspace';
 const caPem = fs.readFileSync(ws + '/iexa-bridge-certificate.crt', 'utf8');
 const anchors = caPem.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || [];
 console.log('download file blocks : ' + anchors.length);
@@ -73,6 +74,7 @@ const sock = tls.connect({ host: '127.0.0.1', port: 443, servername: 'localhost'
 sock.on('error', (e) => console.log('handshake           : FAIL ' + e.code + ' / ' + e.message));
 sock.setTimeout(10000, () => { console.log('handshake           : timeout'); sock.destroy(); });
 '@
+$js = $js.Replace('__APP_DIR__', ($AppDir -replace '\\', '/'))
 Set-Content -Path $probe -Value $js -Encoding UTF8
 & $Node $probe 2>&1 | ForEach-Object { Write-Log $_ }
 Remove-Item $probe -Force -ErrorAction SilentlyContinue

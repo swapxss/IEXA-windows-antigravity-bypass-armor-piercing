@@ -3,7 +3,9 @@
 param([int]$Delay = 25)
 
 $ErrorActionPreference = 'Continue'
-$AppDir = 'D:\IEXA-windowns--main'
+$AppDir = Split-Path -Parent $PSScriptRoot
+$Node   = Join-Path $env:LOCALAPPDATA 'iExA\runtime\node\node.exe'
+if (-not (Test-Path $Node)) { $Node = 'node.exe' }
 $Tmp    = Join-Path $AppDir 'workspace\.tmp'
 $Log    = Join-Path $Tmp 'lan-ipv6-refresh.log'
 New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
@@ -44,7 +46,7 @@ Write-Log '443 listening'
 # 3. Report what the certificate actually covers
 $crt = Join-Path $AppDir 'workspace\iexa-bridge-certificate.crt'
 if (Test-Path $crt) {
-  $san = & 'C:\Users\Maizi\AppData\Local\iExA\runtime\node\node.exe' -e "const {X509Certificate}=require('crypto');const x=new X509Certificate(require('fs').readFileSync(process.argv[1],'utf8'));console.log(x.subjectAltName)" $crt
+  $san = & $Node -e "const {X509Certificate}=require('crypto');const x=new X509Certificate(require('fs').readFileSync(process.argv[1],'utf8'));console.log(x.subjectAltName)" $crt
   Write-Log ("cert SAN: " + $san)
 } else {
   Write-Log 'FAIL certificate not written'

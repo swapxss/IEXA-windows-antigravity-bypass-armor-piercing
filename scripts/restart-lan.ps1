@@ -3,8 +3,9 @@
 param([int]$Delay = 30)
 
 $ErrorActionPreference = 'Continue'
-$AppDir = 'D:\IEXA-windowns--main'
-$Node   = 'C:\Users\Maizi\AppData\Local\iExA\runtime\node\node.exe'
+$AppDir = Split-Path -Parent $PSScriptRoot
+$Node   = Join-Path $env:LOCALAPPDATA 'iExA\runtime\node\node.exe'
+if (-not (Test-Path $Node)) { $Node = 'node.exe' }
 $Tmp    = Join-Path $AppDir 'workspace\.tmp'
 $Log    = Join-Path $Tmp 'lan-verify.log'
 New-Item -ItemType Directory -Force -Path $Tmp | Out-Null

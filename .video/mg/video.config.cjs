@@ -28,7 +28,7 @@ const SHOTS = [
     caption: '随时切换，密钥存在本地' },
   { vo: '11-outro', hero: true, index: '', accent: '#8b7bff',
     title: 'IEXA-WIN', subtitle: '你的私有 Windows AI 代理',
-    foot: 'github.com/bidalu9-crypto/IEXA-windowns-', logo: 'src/renderer/mobile-pair-logo.png', caption: '' },
+    foot: 'github.com/swapxss/IEXA-windows-antigravity-bypass-armor-piercing', logo: 'src/renderer/mobile-pair-logo.png', caption: '' },
 ];
 
 module.exports = {
